@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'room_lobby_screen.dart';
 
 class JoinRoomScreen extends StatefulWidget {
   const JoinRoomScreen({super.key});
@@ -19,7 +20,15 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
   void _joinRoom() {
     final roomId = _roomIdController.text.trim();
     if (roomId.isNotEmpty) {
-      
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => RoomLobbyScreen(
+            roomId: roomId,
+            isHost: false,
+          ),
+        ),
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -39,8 +48,8 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF0004FF), // Blue
-              Color(0xFF641EB5), // Purple
+              Color(0xFF0004FF),
+              Color(0xFF641EB5), 
             ],
           ),
         ),
@@ -114,8 +123,8 @@ class _JoinRoomScreenState extends State<JoinRoomScreen> {
                   ElevatedButton(
                     onPressed: _joinRoom,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00FFA3),
-                      foregroundColor: const Color(0xFF000000),
+                      backgroundColor: const Color(0xFF00FF85),
+                      foregroundColor: const Color(0xFF0004FF),
                       padding: const EdgeInsets.symmetric(horizontal: 80, vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),

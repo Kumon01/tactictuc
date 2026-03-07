@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'join_room_screen.dart';
+import 'room_lobby_screen.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -13,8 +14,8 @@ class MenuScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF0004FF), // Blue
-              Color(0xFF641EB5), // Purple
+              Color(0xFF0004FF), 
+              Color(0xFF641EB5),
             ],
           ),
         ),
@@ -34,11 +35,21 @@ class MenuScreen extends StatelessWidget {
                 
                 ElevatedButton(
                   onPressed: () {
-                  
+                    final roomId = (10000 + (99999 - 10000) * 
+                        (DateTime.now().millisecondsSinceEpoch % 1000) / 1000).toInt();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => RoomLobbyScreen(
+                          roomId: roomId.toString(),
+                          isHost: true,
+                        ),
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00E5FF),
-                    foregroundColor: const Color(0xFF1A0B4D),
+                    backgroundColor: const Color(0xFF00D9FF),
+                    foregroundColor: const Color(0xFF0004FF),
                     padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -67,8 +78,8 @@ class MenuScreen extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF00E5FF),
-                    foregroundColor: const Color(0xFF1A0B4D),
+                    backgroundColor: const Color(0xFF00D9FF),
+                    foregroundColor: const Color(0xFF0004FF),
                     padding: const EdgeInsets.symmetric(horizontal: 70, vertical: 18),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -91,4 +102,4 @@ class MenuScreen extends StatelessWidget {
       ),
     );
   }
-}
+}   
