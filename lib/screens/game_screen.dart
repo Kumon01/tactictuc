@@ -9,8 +9,8 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   List<String> board = List.filled(9, '');
-  bool isPlayerXTurn = true; // X = player 1, O = player 2
-  String gameStatus = 'Your Turn';
+  bool isPlayerXTurn = true;
+  String gameStatus = 'Player X Turn';
   int playerXScore = 0;
   int playerOScore = 0;
   String? winner;
@@ -24,8 +24,8 @@ class _GameScreenState extends State<GameScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF0004FF), // Blue
-              Color(0xFF641EB5), // Purple
+              Color(0xFF0004FF), 
+              Color(0xFF641EB5), 
             ],
           ),
         ),
@@ -64,35 +64,6 @@ class _GameScreenState extends State<GameScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFF7B68EE).withOpacity(0.5),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: Colors.white.withOpacity(0.3),
-                  width: 2,
-                ),
-              ),
-              child: Column(
-                children: [
-                  Text(
-                    playerOScore.toString(),
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          
-          const SizedBox(width: 20),
-
           Expanded(
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 12),
@@ -114,6 +85,47 @@ class _GameScreenState extends State<GameScreen> {
                       color: Colors.white,
                     ),
                   ),
+                  const Text(
+                    'Player X',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white70,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          
+          const SizedBox(width: 20),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              decoration: BoxDecoration(
+                color: const Color(0xFF7B68EE).withOpacity(0.5),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: Colors.white.withOpacity(0.3),
+                  width: 2,
+                ),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    playerOScore.toString(),
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const Text(
+                    'Player O',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white70,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -127,11 +139,11 @@ class _GameScreenState extends State<GameScreen> {
     Color statusColor;
     
     if (winner == 'X') {
-      statusColor = const Color(0xFFFF6B9D); // Red/Pink for X wins
+      statusColor = const Color(0xFFFF6B9D); 
     } else if (winner == 'O') {
-      statusColor = const Color(0xFF7B68EE); // Purple for O wins
+      statusColor = const Color(0xFF7B68EE); 
     } else if (winner == 'DRAW') {
-      statusColor = const Color(0xFF00D9FF); // Cyan for draw
+      statusColor = const Color(0xFF00D9FF); 
     } else {
       statusColor = const Color(0xFF7B68EE).withOpacity(0.7);
     }
@@ -189,16 +201,18 @@ class _GameScreenState extends State<GameScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Center(
-          child: Text(
-            board[index],
-            style: TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.bold,
-              color: board[index] == 'X' 
-                  ? const Color(0xFFFF6B9D) // Red/Pink for X
-                  : const Color(0xFF7B68EE), // Purple for O
-            ),
-          ),
+          child: board[index].isEmpty
+              ? const SizedBox() 
+              : Text(
+                  board[index],
+                  style: TextStyle(
+                    fontSize: 48,
+                    fontWeight: FontWeight.bold,
+                    color: board[index] == 'X' 
+                        ? const Color(0xFFFF1744)
+                        : const Color(0xFF2196F3), 
+                  ),
+                ),
         ),
       ),
     );
@@ -240,16 +254,15 @@ class _GameScreenState extends State<GameScreen> {
       board[index] = isPlayerXTurn ? 'X' : 'O';
 
       _checkWinner();
-
+      
       if (winner == null) {
         isPlayerXTurn = !isPlayerXTurn;
-        gameStatus = isPlayerXTurn ? 'Your Turn' : 'player O Turn';
+        gameStatus = isPlayerXTurn ? 'Player X Turn' : 'Player O Turn';
       }
     });
   }
 
   void _checkWinner() {
-
     const winPatterns = [
       [0, 1, 2], [3, 4, 5], [6, 7, 8], 
       [0, 3, 6], [1, 4, 7], [2, 5, 8], 
@@ -264,7 +277,7 @@ class _GameScreenState extends State<GameScreen> {
       if (a != '' && a == b && b == c) {
         setState(() {
           winner = a;
-          gameStatus = a == 'X' ? 'Player X Wins!' : 'Player O Wins!';
+          gameStatus = 'Player $a Wins!';
 
           if (a == 'X') {
             playerXScore++;
@@ -288,7 +301,7 @@ class _GameScreenState extends State<GameScreen> {
     setState(() {
       board = List.filled(9, '');
       isPlayerXTurn = true;
-      gameStatus = 'Your Turn';
+      gameStatus = 'Player X Turn';
       winner = null;
     });
   }
